@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-yes: var(--yes);
+  --color-yes-soft: var(--yes-soft);
+  --color-no: var(--no);
+  --color-no-soft: var(--no-soft);
+  --color-run: var(--run);
+  --color-run-soft: var(--run-soft);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --ink: #0b1524;
+  --paper: #f3f5f7;
+  --yes: #15803d;
+  --yes-soft: #e3f3e9;
+  --no: #c0301c;
+  --no-soft: #fcebe7;
+  --run: #ffb020;
+  --run-soft: #fff3d6;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #e8edf2;
+  --secondary-foreground: var(--ink);
+  --muted: #edf1f5;
+  --muted-foreground: #5a6779;
+  --accent: #e5ebf1;
+  --accent-foreground: var(--ink);
+  --destructive: #b42318;
+  --border: #d8e0e8;
+  --input: #c4cfda;
+  --ring: var(--run);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-paper text-ink;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgba(255, 176, 32, 0.35);
+    color: var(--ink);
+  }
+}
+
+/* ---------- Workspace chrome ---------- */
+
+.workspace-canvas {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(80% 70% at 100% 100%, rgba(11, 21, 36, 0.07) 0%, rgba(11, 21, 36, 0) 60%);
+}
+
+.decision-flow.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke-default: #94a3b8;
+  --xy-controls-button-background-color: #ffffff;
+  --xy-controls-button-background-color-hover: #eef2f6;
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-border-color: var(--border);
+  --xy-minimap-background-color: #ffffff;
+}
+
+.decision-flow .react-flow__panel {
+  margin: 12px;
+}
+
+.decision-flow .react-flow__pane {
+  cursor: grab;
+}
+
+.decision-flow .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+.decision-flow .react-flow__node {
+  font-family: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 1rem;
+}
+
+.decision-flow .react-flow__node:focus-visible {
+  outline: none;
+}
+
+.decision-flow .react-flow__node:focus-visible .decision-node {
+  box-shadow: 0 0 0 3px rgba(255, 176, 32, 0.55);
+}
+
+.decision-flow .react-flow__controls {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -16px rgba(11, 21, 36, 0.4);
+}
+
+.decision-flow .react-flow__controls-button {
+  width: 30px;
+  height: 30px;
+  border-bottom: 1px solid var(--border);
+  fill: var(--ink);
+  color: var(--ink);
+}
+
+.decision-flow .react-flow__controls-button:hover {
+  background: #eef2f6;
+}
+
+.decision-flow .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.decision-flow .react-flow__minimap {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -16px rgba(11, 21, 36, 0.4);
+}
+
+.decision-flow .react-flow__attribution {
+  /* Shift the credit left so the minimap does not cover it. */
+  margin-right: 156px;
+  background: transparent;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  color: rgba(11, 21, 36, 0.45);
+}
+
+.decision-flow .react-flow__attribution a {
+  color: inherit;
+}
+
+@media (max-width: 639px) {
+  .decision-flow .react-flow__minimap {
+    display: none;
+  }
+
+  .decision-flow .react-flow__attribution {
+    margin-right: 12px;
+  }
+}
+
+.decision-flow .react-flow__handle {
+  transition: box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.decision-flow .react-flow__handle:hover {
+  box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.45);
+}
+
+.decision-flow .react-flow__connection-path {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+/* ---------- Decision node ---------- */
+
+.decision-node {
+  box-shadow:
+    0 1px 0 rgba(11, 21, 36, 0.05),
+    0 14px 28px -20px rgba(11, 21, 36, 0.45);
+}
+
+.decision-node[data-status="running"] {
+  animation: node-pulse 1.15s ease-in-out infinite;
+}
+
+.decision-node[data-status="yes"] {
+  background:
+    linear-gradient(180deg, rgba(227, 243, 233, 0.75) 0%, rgba(255, 255, 255, 0) 46%),
+    #ffffff;
+}
+
+.decision-node[data-status="no"] {
+  background:
+    linear-gradient(180deg, rgba(252, 235, 231, 0.8) 0%, rgba(255, 255, 255, 0) 46%),
+    #ffffff;
+}
+
+.decision-node[data-status="failed"] {
+  background:
+    linear-gradient(180deg, rgba(252, 235, 231, 0.95) 0%, rgba(255, 255, 255, 0) 52%),
+    #ffffff;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(255, 176, 32, 0.55),
+      0 14px 28px -20px rgba(11, 21, 36, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(255, 176, 32, 0),
+      0 14px 28px -20px rgba(11, 21, 36, 0.45);
+  }
+}
+
+/* ---------- Decision edge ---------- */
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.decision-edge {
+  transition: stroke-width 160ms ease, opacity 160ms ease;
+}
+
+.decision-edge-active {
+  stroke-dasharray: 9 7;
+  animation: edge-flow 0.65s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 176, 32, 0.65));
+}
+
+.decision-edge-selected {
+  filter: drop-shadow(0 0 3px rgba(11, 21, 36, 0.35));
+}
+
+/* ---------- Small utilities ---------- */
+
+.eyebrow {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(11, 21, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 21, 36, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c4cfda transparent;
+}
+
+.console-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #33445b transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decision-node[data-status="running"],
+  .decision-edge-active {
+    animation: none;
+  }
+  .decision-edge-active {
+    stroke-dasharray: 9 7;
+  }
+}
