@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { buildSiteMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,11 +21,7 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Decision Flow | Visual AI decision workflows",
-  description:
-    "Draw a flow of AI YES/NO decisions. Each node becomes one durable Inngest step.",
-};
+export const metadata: Metadata = buildSiteMetadata();
 
 export default function RootLayout({
   children,

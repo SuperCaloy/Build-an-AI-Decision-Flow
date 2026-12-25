@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -85,6 +86,7 @@ function WorkflowWorkspace() {
   const [fitSignal, setFitSignal] = useState(0);
   const [input, setInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const [submitErrors, setSubmitErrors] = useState<RequestIssue[]>([]);
   const [runWarnings, setRunWarnings] = useState<ValidationIssue[]>([]);
   const [liveRun, setLiveRun] = useState<RunRecord | null>(null);
@@ -200,6 +202,8 @@ function WorkflowWorkspace() {
   );
 
   const submitRun = async (payload: SubmitPayload) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     const previous = liveRun;
     const pendingId = `pending-${Date.now()}`;
     const optimistic: RunRecord = {
@@ -268,6 +272,7 @@ function WorkflowWorkspace() {
       ]);
       setLiveRun(previous);
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };

@@ -8,10 +8,16 @@ export const WorkflowNodeDataSchema = z.object({
   prompt: z.string(),
 });
 
+export const MAX_GRAPH_NODES = 100;
+export const MAX_GRAPH_EDGES = 200;
+
 export const WorkflowNodeSchema = z.object({
   id: z.string().min(1),
   type: z.literal("decision"),
-  position: z.object({ x: z.number(), y: z.number() }),
+  position: z.object({
+    x: z.number().finite(),
+    y: z.number().finite(),
+  }),
   data: WorkflowNodeDataSchema,
 });
 
@@ -24,8 +30,8 @@ export const WorkflowEdgeSchema = z.object({
 });
 
 export const WorkflowGraphSchema = z.object({
-  nodes: z.array(WorkflowNodeSchema),
-  edges: z.array(WorkflowEdgeSchema),
+  nodes: z.array(WorkflowNodeSchema).max(MAX_GRAPH_NODES, `Maximum ${MAX_GRAPH_NODES} nodes allowed.`),
+  edges: z.array(WorkflowEdgeSchema).max(MAX_GRAPH_EDGES, `Maximum ${MAX_GRAPH_EDGES} edges allowed.`),
   startNodeId: z.string(),
 });
 

@@ -8,7 +8,22 @@ import {
   type RunSummary,
 } from "./types";
 
-const VALID_RUN_ID = /^[A-Za-z0-9_-]+$/;
+export const MAX_RUN_ID_LENGTH = 128;
+const VALID_RUN_ID = /^[A-Za-z0-9_-]{1,128}$/;
+
+export function isValidRunId(id: string): boolean {
+  return id.length <= MAX_RUN_ID_LENGTH && VALID_RUN_ID.test(id);
+}
+
+function isRunRecordLike(value: unknown): value is RunRecord {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<RunRecord>;
+  return (
+    typeof candidate.id === "string" &&
+    typeof candidate.createdAt === "string" &&
+    Array.isArray(candidate.steps)
+  );
+}
 
 export class FileRunStore implements RunStore {
   private readonly dir: string;
@@ -19,7 +34,7 @@ export class FileRunStore implements RunStore {
   }
 
   private fileFor(id: string): string {
-    if (!VALID_RUN_ID.test(id)) {
+    if (!isValidRunId(id)) {
       throw new Error(`Invalid run id: "${id}"`);
     }
     return path.join(this.dir, `${id}.json`);
@@ -48,11 +63,14 @@ export class FileRunStore implements RunStore {
   }
 
   async get(id: string): Promise<RunRecord | null> {
+    if (!isValidRunId(id)) return null;
     try {
       const raw = await readFile(this.fileFor(id), "utf8");
-      return JSON.parse(raw) as RunRecord;
+      const parsed: unknown = JSON.parse(raw);
+      return isRunRecordLike(parsed) ? parsed : null;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      if (error instanceof SyntaxError) return null;
       throw error;
     }
   }

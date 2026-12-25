@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Decision Flow visual AI workflow editor">
+  <rect width="1200" height="630" fill="#f7f5f0" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#ffffff" stroke="#e2ddd2" stroke-width="2" />
+  <rect x="120" y="130" width="76" height="76" rx="18" fill="#101828" />
+  <path d="M142 152v32m0-16h20l14-12m-14 12 14 12" stroke="#ffb020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="120" y="290" font-family="Georgia, serif" font-size="76" fill="#101828">Decision Flow</text>
+  <text x="120" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#475467">Draw a flow of AI YES/NO decisions.</text>
+  <text x="120" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#667085">Durable Inngest steps, live logs, retries, and edge-case hardening.</text>
+  <rect x="120" y="460" width="180" height="44" rx="22" fill="#e6f4ea" />
+  <text x="210" y="489" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#1e6f43">YES BRANCH</text>
+  <rect x="318" y="460" width="180" height="44" rx="22" fill="#fdecec" />
+  <text x="408" y="489" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#9f2a1d">NO BRANCH</text>
+  <rect x="516" y="460" width="220" height="44" rx="22" fill="#fff4d6" />
+  <text x="626" y="489" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#7a5200">HARDENED + SEO</text>
+</svg>
