@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { AnalyticsScripts } from "@/components/launch/AnalyticsScripts";
 import { buildSiteMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="min-h-full bg-paper font-sans text-ink">
         {children}
         <Toaster position="bottom-center" theme="light" />
+        <AnalyticsScripts />
       </body>
     </html>
   );

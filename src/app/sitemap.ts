@@ -14,5 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.6,
     },
+    {
+      url: `${siteUrl}/launch`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
   ];
 }

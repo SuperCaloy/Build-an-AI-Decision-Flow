@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter } from "@/components/launch/SiteFooter";
 import { HARDENING_FINDINGS, SEO_CHECKLIST } from "@/lib/hardening/report";
 
 export const metadata: Metadata = {
@@ -146,6 +147,10 @@ export default function HardeningPage() {
           ))}
         </ul>
       </section>
+
+      <div className="mt-10 overflow-hidden rounded-xl border border-border">
+        <SiteFooter />
+      </div>
     </main>
   );
 }

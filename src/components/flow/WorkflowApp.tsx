@@ -24,6 +24,7 @@ import type { WorkflowGraph } from "@/lib/workflow/schema";
 import type { ValidationIssue } from "@/lib/workflow/validate";
 import { validateWorkflowForRun } from "@/lib/workflow/validate";
 import { selectEditorGraph, useEditorStore } from "@/store/editor-store";
+import { SiteFooter } from "@/components/launch/SiteFooter";
 import { HistoryPanel } from "./HistoryPanel";
 import { LogsPanel } from "./LogsPanel";
 import { NodeInspector } from "./NodeInspector";
@@ -529,6 +530,8 @@ function WorkflowWorkspace() {
           </Tabs>
         </aside>
       </div>
+
+      <SiteFooter />
 
       <WorkflowLibraryDialog
         open={libraryOpen}
